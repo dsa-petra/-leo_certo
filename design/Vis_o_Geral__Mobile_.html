@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visão Geral (Mobile) — DSA Telemetria Industrial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a31e738a8097ee0f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#003B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14532D',
+        'light-on-primary-container': '#87C695',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#004D46',
+        'light-tertiary': '#703A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC3',
+        'light-on-tertiary-container': '#4D2600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F3F6F5',
+        'light-on-background': '#161D17',
+        'light-surface': '#F3F6F5',
+        'light-surface-dim': '#DCE5DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAF9',
+        'light-surface-container': '#EDF2F0',
+        'light-surface-container-high': '#E2EAE6',
+        'light-surface-container-highest': '#D6E0DC',
+        'light-on-surface': '#161D17',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#717970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2A322B',
+        'light-inverse-on-surface': '#EAF3E8',
+        'light-inverse-primary': '#96D5A3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto px-gutter-md py-gutter-md gap-gutter-md">
+
+    <!-- Mobile App Shell Header -->
+    <header class="flex flex-col gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_gas_station</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Monitor de Diesel</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">DSA Soluções • 15.802 L</span>
+          </div>
+        </div>
+
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">
+          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Normal</span>
+        </span>
+      </div>
+
+      <!-- Mobile Tab Bar -->
+      <nav aria-label="Navegação principal">
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+          <div role="tablist" aria-label="Seções do painel" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+            <button role="tab" id="m-tab-visao" aria-selected="true" tabindex="0" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">propane_tank</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Geral</span>
+            </button>
+            <button role="tab" id="m-tab-analises" aria-selected="false" tabindex="-1" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">thermostat</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Análises</span>
+            </button>
+            <button role="tab" id="m-tab-historico" aria-selected="false" tabindex="-1" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">history</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Histórico</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex flex-col gap-gutter-md">
+
+      <!-- Primary Action & Last Capture -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Última captura</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">24/12 12:36:54</span>
+        </div>
+        <!-- COMPONENT: button-with-icon -->
+        <button id="m-inspect-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">sensors</span>
+          <span id="m-inspect-label" data-design-text-token="label-md" class="text-label-md font-label">Inspecionar Agora</span>
+        </button>
+      </div>
+
+      <!-- Hero Tank Digital Twin Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Gêmeo Digital do Tanque</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">RCWL-1655</span>
+        </header>
+
+        <div class="w-full bg-light-surface-container-low rounded-md border border-light-outline-variant p-gutter-md flex flex-col items-center gap-gutter-sm">
+          <svg viewBox="0 0 340 150" class="w-full h-auto" role="img" aria-label="Tanque com 9.090 litros, 57,5% de capacidade">
+            <defs>
+              <clipPath id="m-tank-clip">
+                <rect x="20" y="18" width="300" height="114" rx="57" ry="57"></rect>
+              </clipPath>
+              <linearGradient id="m-diesel-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#006A61" stop-opacity="0.88"></stop>
+                <stop offset="100%" stop-color="#003B1B" stop-opacity="0.95"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="92" y="4" width="32" height="16" rx="4" fill="#EDF2F0" stroke="#717970" stroke-width="1.5"></rect>
+            <rect x="20" y="18" width="300" height="114" rx="57" ry="57" fill="#FFFFFF" stroke="#C0C9BE" stroke-width="2"></rect>
+            <g clip-path="url(#m-tank-clip)">
+              <rect x="20" y="66" width="300" height="70" fill="url(#m-diesel-fill)"></rect>
+              <line x1="20" y1="66" x2="320" y2="66" stroke="#86F2E4" stroke-width="2"></line>
+            </g>
+            <rect x="85" y="44" width="170" height="62" rx="12" fill="#FFFFFF" fill-opacity="0.96" stroke="#C0C9BE" stroke-width="1.5"></rect>
+            <text x="170" y="74" text-anchor="middle" fill="#161D17" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">9.090 L</text>
+            <text x="170" y="94" text-anchor="middle" fill="#006A61" font-family="Space Mono, monospace" font-size="11" font-weight="700">57,5% de 15.802 L</text>
+          </svg>
+
+          <div class="w-full grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant text-center">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Lâmina Sensor</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md font-bold text-light-on-surface tabular-nums">111,8 cm</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Régua (Visita)</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md font-bold text-light-on-surface tabular-nums">103,3 cm</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Compact 2-Col KPI Grid -->
+      <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Espaço Livre</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">6.711 L</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">87,2 cm vazio</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Temperatura</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">34,9 °C</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">20°C: 8.977 L</span>
+        </article>
+      </div>
+
+      <!-- Recent Confirmed Fueling Events -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Abastecimentos (&gt; 20s)</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">13 eventos • 21/12 – 24/12</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm tabular-nums">17.020 L</span>
+        </header>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Saída: 9.622,6 L</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Entrada: 7.397,8 L</span>
+          </span>
+        </div>
+
+        <ul class="divide-y divide-light-outline-variant">
+          <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">local_shipping</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Descarga no Tanque</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">23/12 15:50 • 28m 18s</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md font-bold text-light-primary tabular-nums">+186,0 L</span>
+          </li>
+          <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-error" aria-hidden="true">local_gas_station</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Abastecimento Frota</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">23/12 14:22 • 1m 01s</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md font-bold text-light-error tabular-nums">-214,4 L</span>
+          </li>
+          <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-error" aria-hidden="true">local_gas_station</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Abastecimento Frota</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">23/12 13:12 • 1m 59s</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md font-bold text-light-error tabular-nums">-1.053,5 L</span>
+          </li>
+        </ul>
+
+        <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mostrando 3 de 13</span>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Ver Histórico</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </footer>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('m-inspect-btn');
+      const label = document.getElementById('m-inspect-label');
+      if (btn && label) {
+        btn.addEventListener('click', () => {
+          label.textContent = 'Atualizado';
+          setTimeout(() => {
+            label.textContent = 'Inspecionar Agora';
+          }, 1800);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
