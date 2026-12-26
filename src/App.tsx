@@ -5,6 +5,8 @@ import { OverviewView } from './components/OverviewView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { HistoryView } from './components/HistoryView';
 import { MeasurementModal, TankParamsModal } from './components/MeasurementModal';
+import { AuthScreen } from './components/AuthScreen';
+import { UserManagementModal } from './components/UserManagementModal';
 import { Icon } from './components/Icon';
 import {
   DEFAULT_TANK_CONFIG,
@@ -19,12 +21,15 @@ import {
   processarLeituras,
 } from './data/telemetryData';
 import {
+  AuthSession,
   RawAbastecimento,
   RawLeitura,
   atualizarHorariosAgendados,
   carregarAbastecimentos,
   carregarLeituras,
+  encerrarSessao,
   obterControleTanque,
+  setAuthAccessToken,
   solicitarInspecaoRemota,
 } from './services/supabase';
 
@@ -51,6 +56,9 @@ function loadInitialDark(): boolean {
 }
 
 export default function App() {
+  const [authSession, setAuthSession] = useState<AuthSession | null>(null);
+  const [usersModalOpen, setUsersModalOpen] = useState(false);
+
   const [activeTab, setActiveTab] = useState<TabId>('visao-geral');
   const [tankConfig, setTankConfig] = useState<TankConfig>(loadTankConfig);
   const [isDark, setIsDark] = useState<boolean>(loadInitialDark);
@@ -124,8 +132,33 @@ export default function App() {
     }
   }, []);
 
-  // Initial load + background refresh every 30s (matching Streamlit cache ttl=15/auto-sync feel)
+  const isAuthenticated = authSession !== null;
+
+  const handleAuthenticated = useCallback(
+    (session: AuthSession) => {
+      setAuthAccessToken(session.accessToken);
+      setAuthSession(session);
+      showToast(`Bem-vindo, ${session.user.nome}!`);
+    },
+    [showToast]
+  );
+
+  const handleLogout = useCallback(async () => {
+    setUsersModalOpen(false);
+    setParamsOpen(false);
+    setSelectedDetail(null);
+    await encerrarSessao();
+    setAuthSession(null);
+    setRawLeituras([]);
+    setRawAbast([]);
+    setStartDateIso('');
+    setEndDateIso('');
+    originsInitialized.current = false;
+  }, []);
+
+  // Initial load + background refresh every 30s only when authenticated
   useEffect(() => {
+    if (!isAuthenticated) return;
     fetchAllData(true);
     const interval = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
@@ -133,7 +166,7 @@ export default function App() {
       }
     }, 30000);
     return () => window.clearInterval(interval);
-  }, [fetchAllData]);
+  }, [fetchAllData, isAuthenticated]);
 
   // Process raw rows using exact Streamlit formulas & current tankConfig
   const { leituras, capacidadeTotalL } = useMemo(
@@ -375,6 +408,16 @@ export default function App() {
     showToast(`Exportadas ${rows.length} leituras em CSV.`);
   };
 
+  if (!authSession) {
+    return (
+      <AuthScreen
+        isDark={isDark}
+        onToggleTheme={() => setIsDark((prev) => !prev)}
+        onAuthenticated={handleAuthenticated}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col max-w-md md:max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md md:py-gutter-lg gap-gutter-md md:gap-gutter-lg">
       <Header
@@ -389,6 +432,8 @@ export default function App() {
         onInspectNow={handleInspectNow}
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}
+        currentUser={authSession.user}
+        onOpenUsers={() => setUsersModalOpen(true)}
       />
 
       <div className="block">
@@ -514,6 +559,13 @@ export default function App() {
         horariosAgendados={horariosAgendados}
         onSave={handleSaveParams}
         onClose={() => setParamsOpen(false)}
+      />
+      <UserManagementModal
+        open={usersModalOpen}
+        currentUser={authSession.user}
+        onClose={() => setUsersModalOpen(false)}
+        onLogout={handleLogout}
+        onNotify={showToast}
       />
 
       {/* Toast */}

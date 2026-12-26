@@ -7,6 +7,7 @@ import {
   formatNumberBR,
   getTankStatus,
 } from '../data/telemetryData';
+import type { AuthUser } from '../services/supabase';
 
 interface HeaderProps {
   activeTab: TabId;
@@ -20,6 +21,8 @@ interface HeaderProps {
   onInspectNow: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
+  currentUser: AuthUser;
+  onOpenUsers: () => void;
 }
 
 const TABS: { id: TabId; desktopLabel: string; mobileLabel: string; icon: string }[] = [
@@ -40,8 +43,11 @@ export function Header({
   onInspectNow,
   isDark,
   onToggleTheme,
+  currentUser,
+  onOpenUsers,
 }: HeaderProps) {
   const status = getTankStatus(latestRecord?.percentualCalc ?? 0, tankConfig);
+  const firstName = currentUser.nome.split(' ')[0] || currentUser.nome;
 
   const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
     if (e.key === 'ArrowRight') {
@@ -91,8 +97,17 @@ export function Header({
             </div>
           </div>
 
-          {/* Mobile right controls: Theme toggle + status */}
+          {/* Mobile right controls: Users + Theme toggle + status */}
           <div className="flex md:hidden items-center gap-gutter-xs shrink-0">
+            <button
+              type="button"
+              onClick={onOpenUsers}
+              aria-label="Usuários e conta"
+              title={`Conta: ${currentUser.nome} • Cadastrar usuários`}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface cursor-pointer"
+            >
+              <Icon name="manage_accounts" className="text-title-md" />
+            </button>
             <button
               type="button"
               onClick={onToggleTheme}
@@ -174,6 +189,17 @@ export function Header({
                 : '--/--/---- --:--:--'}
             </span>
           </div>
+
+          <button
+            type="button"
+            onClick={onOpenUsers}
+            aria-label="Gerenciar usuários e conta"
+            title={`Conectado como ${currentUser.nome} (${currentUser.cargo}) • Clique para cadastrar usuários ou sair`}
+            className="inline-flex items-center gap-gutter-xs px-gutter-md h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary"
+          >
+            <Icon name="manage_accounts" className="text-title-md text-light-secondary" />
+            <span className="font-label text-label-md max-w-[96px] truncate">{firstName}</span>
+          </button>
 
           <button
             type="button"

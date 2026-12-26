@@ -1,0 +1,12 @@
+{
+  "appId": "br.com.dsasolucoes.monitordiesel",
+  "appName": "Monitor de Diesel DSA",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#061322",
+    "allowMixedContent": false
+  }
+}
