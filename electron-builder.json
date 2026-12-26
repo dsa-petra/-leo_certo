@@ -1,0 +1,26 @@
+{
+  "appId": "br.com.dsasolucoes.monitordiesel",
+  "productName": "Monitor de Diesel DSA",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/main.cjs"
+  ],
+  "extraMetadata": {
+    "main": "electron/main.cjs"
+  },
+  "win": {
+    "signAndEditExecutable": false,
+    "target": [
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "portable": {
+    "artifactName": "Monitor-de-Diesel-DSA.exe"
+  }
+}

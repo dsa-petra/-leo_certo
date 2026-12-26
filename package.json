@@ -11,7 +11,8 @@
     "lint": "tsc --noEmit",
     "android:criar": "npm run build && npx cap add android",
     "android:sync": "npm run build && npx cap sync android",
-    "android:abrir": "npx cap open android"
+    "android:abrir": "npx cap open android",
+    "win:exe": "npm run build && npx electron-builder --win --config electron-builder.json"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",
